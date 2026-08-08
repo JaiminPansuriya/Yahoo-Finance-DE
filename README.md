@@ -1,4 +1,4 @@
-# AWS YT Data Engineer
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/df03f6c3-2b99-400c-b099-a04463bc49ec" /># AWS YT Data Engineer
 
 An end-to-end **AWS Data Engineering pipeline** that fetches stock market data from the **Yahoo Finance API**, securely retrieves API credentials from **AWS Secrets Manager**, containerizes the application using **Docker**, stores the Docker image in **Amazon ECR**, and executes the pipeline using **AWS Batch**.
 
@@ -90,89 +90,7 @@ AWS Batch job failures can trigger CloudWatch/EventBridge events, which send not
 
 # 🏗️ Architecture
 
-```text
-                         ┌──────────────────────┐
-                         │      Terminal        │
-                         │        CLI           │
-                         └──────────┬───────────┘
-                                    │
-                                    ▼
-                    ┌─────────────────────────────┐
-                    │       Python Scripts        │
-                    │                             │
-                    │          index.py            │
-                    │        transform.py          │
-                    └─────────────┬───────────────┘
-                                  │
-                                  ▼
-                         ┌─────────────────┐
-                         │     Docker      │
-                         │   Docker Image  │
-                         └────────┬────────┘
-                                  │
-                                  ▼
-                         ┌─────────────────┐
-                         │     AWS ECR     │
-                         │                 │
-                         │ stock-data-     │
-                         │ ingestion       │
-                         └────────┬────────┘
-                                  │
-                                  ▼
-                         ┌─────────────────┐
-                         │    AWS Batch    │
-                         │                 │
-                         │    Batch Job    │
-                         └───────┬─┬───────┘
-                                 │ │
-                    ┌────────────┘ └─────────────┐
-                    │                            │
-                    ▼                            ▼
-          ┌──────────────────┐          ┌──────────────────┐
-          │ AWS Secrets      │          │ Yahoo Finance    │
-          │ Manager          │          │ API              │
-          │                  │          │                  │
-          │ API Key          │          │ Stock Data       │
-          └──────────────────┘          └────────┬─────────┘
-                                                 │
-                                                 ▼
-                                        ┌──────────────────┐
-                                        │    Amazon S3     │
-                                        │                  │
-                                        │      raw/        │
-                                        └────────┬─────────┘
-                                                 │
-                                                 ▼
-                                        ┌──────────────────┐
-                                        │   transform.py   │
-                                        │                  │
-                                        │ Data Cleaning &  │
-                                        │ Transformation   │
-                                        └────────┬─────────┘
-                                                 │
-                                                 ▼
-                                        ┌──────────────────┐
-                                        │    Amazon S3     │
-                                        │                  │
-                                        │   transformed/   │
-                                        └──────────────────┘
-
-
-                    FAILURE NOTIFICATION
-
-                    AWS Batch Job Failure
-                              │
-                              ▼
-                    CloudWatch / EventBridge
-                              │
-                              ▼
-                         SNS Topic
-                              │
-                              ▼
-                         Email Alert
-```
-
----
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/98678f28-737d-41b8-86b2-18be1317e7b7" />
 
 # ☁️ AWS Services Used
 
@@ -966,63 +884,8 @@ transform.py
 
 # 🚀 Production Workflow
 
-The production workflow is:
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/f3bd3b9e-f1e3-43b7-98e1-6df29492c441" />
 
-```text
-                 Developer
-                     │
-                     ▼
-                Python Code
-                     │
-                     ▼
-                Dockerfile
-                     │
-                     ▼
-                Docker Build
-                     │
-                     ▼
-                Docker Image
-                     │
-                     ▼
-                  AWS ECR
-                     │
-                     ▼
-                AWS Batch
-                     │
-          ┌──────────┴──────────┐
-          │                     │
-          ▼                     ▼
- AWS Secrets Manager      Yahoo Finance API
-          │                     │
-          │ API Key             │ Stock Data
-          └──────────┬──────────┘
-                     │
-                     ▼
-                  index.py
-                     │
-                     ▼
-                 S3 raw/
-                     │
-                     ▼
-              transform.py
-                     │
-                     ▼
-            S3 transformed/
-                     │
-                     ▼
-             CloudWatch
-                     │
-                Job Failure
-                     │
-                     ▼
-               EventBridge
-                     │
-                     ▼
-                 SNS Topic
-                     │
-                     ▼
-               Email Alert
-```
 
 ---
 
@@ -1030,33 +893,7 @@ The production workflow is:
 
 The complete pipeline can be summarized as:
 
-```text
-                EXTRACT
-                   │
-                   ▼
-         Yahoo Finance API
-                   │
-                   ▼
-                index.py
-                   │
-                   ▼
-              S3 raw/
-                   │
-                   │
-                TRANSFORM
-                   │
-                   ▼
-             transform.py
-                   │
-                   ▼
-           Cleaned Stock Data
-                   │
-                   │
-                  LOAD
-                   │
-                   ▼
-          S3 transformed/
-```
+
 
 ---
 
@@ -1183,27 +1020,7 @@ Important metrics/logs include:
 
 Example:
 
-```text
-AWS Batch
-    │
-    ▼
-CloudWatch Logs
-    │
-    ▼
-Monitor Job
-    │
-    ▼
-Failure
-    │
-    ▼
-EventBridge
-    │
-    ▼
-SNS
-    │
-    ▼
-Email
-```
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/9e1a77a5-e838-42f6-a524-854b347a81e6" />
 
 ---
 
@@ -1275,37 +1092,8 @@ Add checks for:
 
 This project demonstrates practical experience with:
 
-```text
-Python
-│
-├── REST API
-├── JSON
-└── ETL
-     │
-     ▼
-Amazon S3
-     │
-     ▼
-AWS Secrets Manager
-     │
-     ▼
-Docker
-     │
-     ▼
-Amazon ECR
-     │
-     ▼
-AWS Batch
-     │
-     ▼
-IAM
-     │
-     ▼
-CloudWatch / EventBridge
-     │
-     ▼
-Amazon SNS
-```
+<img width="887" height="1774" alt="image" src="https://github.com/user-attachments/assets/8b678145-6fb6-4e50-aca0-dd3a17622626" />
+
 
 ### Core Data Engineering Concepts
 
@@ -1328,31 +1116,8 @@ Amazon SNS
 
 This project implements a complete cloud-based stock data pipeline:
 
-```text
-Yahoo Finance API
-        ↓
-AWS Secrets Manager
-        ↓
-Docker
-        ↓
-Amazon ECR
-        ↓
-AWS Batch
-        ↓
-Python Ingestion
-        ↓
-Amazon S3 Raw
-        ↓
-Python Transformation
-        ↓
-Amazon S3 Transformed
-        ↓
-CloudWatch / EventBridge
-        ↓
-Amazon SNS
-        ↓
-Email Notification
-```
+<img width="864" height="1821" alt="image" src="https://github.com/user-attachments/assets/2c999d09-a655-4c71-acf4-d4558f5a127d" />
+
 
 The project demonstrates how multiple AWS services can be integrated to build a reliable, secure, and containerized **Data Engineering pipeline**.
 
